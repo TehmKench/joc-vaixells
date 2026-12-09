@@ -44,11 +44,17 @@ public class EJ74 {
 
 			System.out.println("Entra una coordenada (ex: B1):");
 			String coordenada = llegir.next().toUpperCase();
+
+			// Coordenada vàlida: una lletra A-D i un número 1-4
+			if (!coordenada.matches("[A-D][1-4]")) {
+				System.out.println("Coordenada no vàlida, torna-ho a provar.");
+				continue;
+			}
 			intents++;
 
 			// La lletra és la columna i el número la fila
 			int columna = lletres.indexOf(coordenada.charAt(0));
-			int fila = Integer.parseInt(coordenada.substring(1)) - 1;
+			int fila = coordenada.charAt(1) - '1';
 
 			if (fila == filaVaixell && columna == columnaVaixell) {
 				System.out.println(coordenada + " = TOCAT i ENFONSAT!");
