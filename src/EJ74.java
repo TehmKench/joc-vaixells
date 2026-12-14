@@ -50,11 +50,17 @@ public class EJ74 {
 				System.out.println("Coordenada no vàlida, torna-ho a provar.");
 				continue;
 			}
-			intents++;
 
 			// La lletra és la columna i el número la fila
 			int columna = lletres.indexOf(coordenada.charAt(0));
 			int fila = coordenada.charAt(1) - '1';
+
+			// Si ja hi havia disparat, no compta com a intent
+			if (taulell[fila][columna] == 'X') {
+				System.out.println("Ja hi has disparat a " + coordenada + ", prova una altra casella.");
+				continue;
+			}
+			intents++;
 
 			if (fila == filaVaixell && columna == columnaVaixell) {
 				System.out.println(coordenada + " = TOCAT i ENFONSAT!");
